@@ -325,7 +325,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange-deep);outlin
   .about-portrait .photo-img,.about-portrait .photo-ph{height:290px;object-position:center 10%!important}
   section.about{padding-top:48px!important}
   .about-text-bottom{display:flex;flex-direction:column}
-  .about-text-bottom .hero-actions{order:1;margin-top:0!important}
+  .about-text-bottom .hero-actions{order:1;margin-top:16px!important}
   .about-text-bottom p.lead{order:2;margin-top:20px!important}
   .about-text-bottom .callout{order:3}
 
