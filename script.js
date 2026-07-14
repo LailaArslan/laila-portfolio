@@ -18,7 +18,7 @@
     var h = window.innerHeight;
     for (var i = 0; i < els.length; i++) {
       var e = els[i];
-      if (!e.classList.contains("in") && e.getBoundingClientRect().top < h * 0.9) {
+      if (!e.classList.contains("in") && e.getBoundingClientRect().top < h * 1.15) {
         e.classList.add("in");
       }
     }
