@@ -257,6 +257,39 @@ html.anim .reveal.in{opacity:1;transform:none}
   .float-a,.float-b,.float-c,.spin-slow{animation:none!important}
 }
 
+/* ---------- image lightbox (case-study artifacts) ---------- */
+.zoomable{cursor:zoom-in}
+.lbox{
+  position:fixed;inset:0;z-index:9999;display:none;
+  align-items:center;justify-content:center;
+  background:rgba(28,22,14,.92);padding:32px;
+  opacity:0;transition:opacity .18s ease;
+}
+.lbox.open{display:flex}
+.lbox.shown{opacity:1}
+.lbox img{
+  max-width:100%;max-height:100%;
+  width:auto;height:auto;object-fit:contain;
+  border-radius:8px;background:var(--cream);
+  box-shadow:0 24px 64px rgba(0,0,0,.5);
+  cursor:zoom-out;
+}
+.lbox-close{
+  position:absolute;top:18px;right:20px;
+  width:44px;height:44px;border-radius:50%;
+  border:2px solid rgba(247,241,225,.5);background:transparent;
+  color:var(--cream);font-size:24px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.lbox-close:hover{background:rgba(247,241,225,.15)}
+.lbox-hint{
+  position:absolute;bottom:18px;left:0;right:0;text-align:center;
+  color:rgba(247,241,225,.7);font-family:var(--font-grotesk);
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+}
+@media (prefers-reduced-motion: reduce){.lbox{transition:none}}
+@media(max-width:680px){.lbox{padding:12px}.lbox-hint{display:none}}
+
 /* ---------- focus-visible (keyboard accessibility) ---------- */
 a:focus-visible,button:focus-visible{outline:3px solid var(--orange-deep);outline-offset:3px;border-radius:6px}
 .btn:focus-visible,.nav-cta:focus-visible{outline-offset:4px}

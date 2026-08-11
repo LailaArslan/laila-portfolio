@@ -100,3 +100,80 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 })();
+
+/* ============================================================
+   Image lightbox — click any case-study artifact to view it full size.
+   Progressive enhancement: without JS, images stay inline as before.
+   ============================================================ */
+(function () {
+  "use strict";
+
+  // Only case-study pages: images inside the article body, skipping
+  // decorative marks and anything already inside a link.
+  var imgs = Array.prototype.slice
+    .call(document.querySelectorAll("main img"))
+    .filter(function (img) {
+      return !img.closest("a") && !img.classList.contains("no-zoom");
+    });
+  if (!imgs.length) return;
+
+  var box, boxImg, lastFocus;
+
+  function build() {
+    box = document.createElement("div");
+    box.className = "lbox";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Enlarged image");
+    box.innerHTML =
+      '<button class="lbox-close" type="button" aria-label="Close image">×</button>' +
+      '<img alt=""/>' +
+      '<p class="lbox-hint">Click anywhere or press Esc to close</p>';
+    boxImg = box.querySelector("img");
+    box.addEventListener("click", close);
+    box.querySelector(".lbox-close").addEventListener("click", close);
+    document.body.appendChild(box);
+  }
+
+  function open(img) {
+    if (!box) build();
+    lastFocus = document.activeElement;
+    boxImg.src = img.currentSrc || img.src;
+    boxImg.alt = img.alt || "";
+    box.classList.add("open");
+    // next frame so the fade actually runs
+    requestAnimationFrame(function () {
+      box.classList.add("shown");
+    });
+    document.body.style.overflow = "hidden";
+    box.querySelector(".lbox-close").focus();
+  }
+
+  function close() {
+    if (!box) return;
+    box.classList.remove("shown");
+    box.classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") close();
+  });
+
+  imgs.forEach(function (img) {
+    img.classList.add("zoomable");
+    img.setAttribute("tabindex", "0");
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", (img.alt || "Image") + " — click to enlarge");
+    img.addEventListener("click", function () {
+      open(img);
+    });
+    img.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open(img);
+      }
+    });
+  });
+})();
