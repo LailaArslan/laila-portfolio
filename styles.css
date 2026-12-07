@@ -371,3 +371,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange-deep);outlin
   .footer-inner{flex-direction:column;align-items:flex-start;gap:16px}
   .footer-links{flex-wrap:wrap;gap:14px}
 }
+
+/* Four-destination portfolio navigation */
+.nav-links .nav-ai,.footer-links .nav-ai{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.nav-lock{flex:none;vertical-align:middle}
+.nav-links .nav-current{font-weight:800;text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:6px;text-decoration-thickness:2px}
+@media (min-width:681px) and (max-width:900px){.nav-inner{padding-inline:24px}.nav-links{gap:16px;font-size:14px}.nav-cta{padding-inline:15px}.site-nav .logo{white-space:nowrap;font-size:17px}}
+@media(max-width:680px){.nav-links:not(.open){visibility:hidden}.nav-links.open{visibility:visible}}
+.footer-links{flex-wrap:wrap}
